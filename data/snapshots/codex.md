@@ -1,119 +1,118 @@
-## rust-v0.172.0 (2026-11-24T00:03:55Z)
+## rust-v0.173.0 (2026-12-02T02:16:28Z)
 ## New Features
 
-- Follow thread links from search results and transcripts to open saved conversations and nested agents in the terminal. (#62332)
-- Press `Tab` to complete arguments for supported slash commands. For example, `/mcp lo` completes to `/mcp login`. (#62343)
-- Jump between task groups in the agent command center with `Shift+Up` and `Shift+Down`. (#62200)
-- Optional stdio MCP servers with cached tool lists now start on their first tool call by default. (#62366)
-- Set an approval reviewer for individual connected app tools in `config.toml`. (#62360)
-- App-server clients can select Amazon Bedrock Runtime during setup or sign-in. (#62222)
+- Custom status lines can align items left, center, or right, or spread them across the terminal width. (#62569, #62637)
+- Terminal Markdown now renders multiline labels on Mermaid flowchart arrows, labeled underbraces in display equations, and `\widetilde` over a single character. (#62550, #62554, #62577)
+- Codex shares MCP connections by default and supports older local servers that require `initialize` as their first request. (#62552)
+- Supported synchronous command and MCP tool hooks can set `onFailure` to `block`. A failed `PreToolUse` check then prevents the tool from running. (#62831)
+- Administrators can block both scheduled and manual daemon updates by setting `features.daemon_updates = false` in managed `requirements.toml` or local MDM policy. (#62690)
+- Codex automatically discovers OAuth endpoints published by a config server when `config_server.oauth` is omitted. (#62824)
 
 ## Bug Fixes
 
-- `codex exec resume` restores saved sandbox permissions, the working directory, and workspace roots unless explicitly overridden. (#62194)
-- Remote sessions preserve working directories, workspace roots, and writable paths when the client and server run on different operating systems. (#62375, #62376, #62377)
-- Codex reports provider errors as soon as they arrive in a response stream and identifies which API spend limit was reached. (#62329, #62356)
-- Interrupting a parent turn preserves queued replies from child agents for the next turn. (#62348)
-- Use `PageUp` and `PageDown` to read and submit answer choices that are taller than the terminal’s answer area. (#62209)
-- Cloud replies that finish after history loads now update in place, keeping the terminal transcript in order. (#62403)
+- Open sidebar previews refresh when files change on disk, even when an editor replaces the file on save. (#62583)
+- Pasting an image path creates a private copy, so the attachment survives moving or deleting the original before sending. (#62687)
+- The Agents overview refreshes Cloud thread names, status, and unread indicators when another client makes changes. (#62858)
+- The task mention picker now fuzzy-matches the titles you see and keeps recent threads in the results. (#62691)
+- Running threads pick up updated approval requirements and Guardian policies when you reload configuration, sign in, or sign out. (#62585, #62614)
+- Codex can report why the server rejected a WebSocket request, including when it was too large, even if the upload stalls or fails. (#62749, #62771)
 
 ## Documentation
 
-- The bundled `openai-docs` skill now covers migration to GPT-6.2 Astra and Sol, including endpoint choices and tool-calling requirements. (#62447)
+- The TUI style guide shows how to pair a keyboard shortcut with its action and style hints such as `esc close`. (#62560)
 
 ## Chores
 
-- Code Mode now uses gRPC for all host connections. The `code_mode_host_grpc` setting is deprecated. (#62476)
-- Python formatting and SDK type generation now verify dependency hashes against the repository lockfile. (#62346)
+- Smaller npm packages reduce the download size when installing or updating Codex. (#62643)
 
 ## Changelog
 
-Full Changelog: https://github.com/openai/codex/compare/rust-v0.171.0...rust-v0.172.0
+Full Changelog: https://github.com/openai/codex/compare/rust-v0.172.0...rust-v0.173.0
 
-- #62190 Route turn and response checkpoints through the rollout budget policy @anp-oai
-- #62192 Distinguish Windows sandbox provisioning timeouts and pipe closures @zm-oai
-- #62194 Preserve saved sandbox permissions when resuming `codex exec` @viyatb-oai
-- #62200 Add task group navigation to the agent command center @bc-openai
-- #62202 Omit unknown server versions from `/status` @bc-openai
-- #62205 Keep sandbox preparation with the command through launch @viyatb-oai
-- #62206 Prevent duplicate initial context when injection races the first turn @euroelessar
-- #62209 Allow paging through long choices in async questions @bc-openai
-- #62215 Resolve Linux sandbox mode once before launching the helper @viyatb-oai
-- #62222 Allow Bedrock Runtime selection during setup and login @alexsong-oai
-- #62225 Tag Guardian review counts with turn origin @cazhang-oai
-- #62245 Refactor realtime handoff and history access @zahan-oai
-- #62251 Derive realtime input receipts from thread history @zahan-oai
-- #62271 Gate local realtime frame history on paginated storage @zahan-oai
-- #62274 Support independent refreshes of managed Guardian policy @ioanbudea-OAI
-- #62276 Refresh managed Guardian policy independently of MCP @ioanbudea-OAI
-- #62284 Use the system clock for in-memory MCP message boards @jif-oai
-- #62288 Persist realtime handoffs before accepting turn input @zahan-oai
-- #62292 Route injected plaintext agent mail through the native mailbox @jif-oai
-- #62299 Preserve pending realtime speech when a call ends @zahan-oai
-- #62302 Route local MCP board notifications through response item injection @jif-oai
-- #62308 Extract Guardian verdict execution and pending-action context @felixxia-oai
-- #62309 Use attached Guardian reviewers for synchronous approvals @felixxia-oai
-- #62310 Use Guardian V3 board evidence for synchronous approvals @felixxia-oai
-- #62314 Keep authorization evidence local to agent forks @rhan-oai
-- #62317 Move sandbox preparation into platform backends @viyatb-oai
-- #62320 Trace MCP binding capture and tool catalog refresh @bkotsopoulos
-- #62325 Accept inbound Noise connections in remote exec-server @richardopenai
-- #62326 Measure plugin recommendation latency during initial context setup @bkotsopoulos
-- #62329 Report API spend limit errors by scope @apcha-oai
-- #62331 Migrate the Windows MXC sandbox to the public V1 SDK @iceweasel-oai
-- #62332 Open Codex thread links inside the TUI @bc-openai
-- #62335 Let users open the command center from provider error screens @bc-openai
-- #62337 Box the config reload future for persistent MCP tool approvals @dylan-hurd-oai
-- #62338 Account for macOS voice build parallelism in Bazel @dylan-hurd-oai
-- #62343 Add slash command argument completion to the TUI composer @bc-openai
-- #62346 Verify dependency hashes when running Python repository tools @colby-oai
-- #62348 Preserve queued agent messages when a parent turn is interrupted @jif-oai
-- #62350 Support piped I/O when starting Seatbelt sandbox commands @charliemarsh-oai
-- #62353 Add a shared sandbox launcher for Linux and macOS @charliemarsh-oai
-- #62354 Treat statusless bio and cyber policy errors as terminal @charliemarsh-oai
-- #62356 Surface Responses stream errors as soon as they arrive @charliemarsh-oai
-- #62357 Report why turn critical path capture is incomplete @akak-oai
-- #62358 Reserve credential permission tables in Codex configuration @viyatb-oai
-- #62360 Allow per-tool approval reviewers for Codex apps @jameswt-oai
-- #62362 Make sidebar file preview errors easier to act on @fcoury-oai
-- #62366 Enable lazy startup for stdio MCP servers by default @charliemarsh-oai
-- #62370 Share config layer entries across snapshots @charliemarsh-oai
-- #62372 Make Guardian V3 routing and retrieval guidance configurable @felixxia-oai
-- #62373 Add opt-in in-memory message boards for Guardian v3 @felixxia-oai
-- #62374 Reconsider denials in attached Guardian reviews @felixxia-oai
-- #62375 Preserve app-server thread working directories across platforms @etraut-openai
-- #62376 Preserve sandbox writable roots across client and server platforms @etraut-openai
-- #62377 Preserve workspace roots across client and server platforms @etraut-openai
-- #62378 Remove the 4,000-byte prompt limit for `thread/sample` @keyz
-- #62382 Skip the sandbox denial wait when unified exec output closes @richardopenai
-- #62384 Centralize transcript overlay input routing @fcoury-oai
-- #62386 Prepare managed proxy settings once per sandbox command @viyatb-oai
-- #62387 Expose custom status lines in `/experimental` @joesavona
-- #62388 Support optional Apps tool results in Responses requests @ssetty-oai
-- #62389 Pause runtime sandbox integrity checks @iceweasel-oai
-- #62390 Highlight clickable links and controls on hover in the fullscreen TUI @fcoury-oai
-- #62392 Pass eligible connector results through to ChatGPT Responses @ssetty-oai
-- #62400 Test saved chat hover highlighting in the sidebar chooser @fcoury-oai
-- #62403 Reconcile unfinished Cloud replies in the TUI transcript @bc-openai
-- #62407 Deduplicate large tool output strings in rollout traces @cassirer-openai
-- #62415 Enable network access in the shell snapshot filesystem test @TAFOYA-OAI
-- #62419 Allow per-sample model overrides in `thread/sample` @keyz
-- #62420 Box the future returned by response item injection @charliemarsh-oai
-- #62421 Reject provider query parameters for connector result passthrough @ssetty-oai
-- #62423 Include nested Apps tool results in Code Mode sampling requests @ssetty-oai
-- #62430 Support tool-specific JavaScript preloads in Code Mode @hlevy-openai
-- #62432 Add opt-in OAuth discovery to config server loaders @vishnu-oai
-- #62434 Expand connector result metadata coverage across auth configurations @ssetty-oai
-- #62435 Let extensions attach metadata to MCP tool requests @tepman-oai
-- #62437 Defer Git worktree status until the turn starts @ningyi-oai
-- #62439 Add Windows MXC sandbox launch diagnostics @iceweasel-oai
-- #62447 Update the `openai-docs` skill for GPT-6.2 @kkahadze-oai
-- #62474 Send authorized connector results over Responses WebSockets @ssetty-oai
-- #62476 Use gRPC for all code-mode host connections @cconger
-- #62477 Box the thread startup future in `spawn_thread` @charliemarsh-oai
-- #62489 Honor elastic budgets for attached Guardian reviews @felixxia-oai
-- #62496 Refresh managed Guardian policy across Codex threads @ioanbudea-OAI
-- #62499 Expose Daybreak availability in model discovery @igorrybalka-oai
-- #62507 Add Statsig counters for `exec_command` latency @jif-oai
+- #62525 Reuse the parsed bundled model catalog @jif-oai
+- #62532 Avoid cloning the `PostToolUse` hook payload @jif-oai
+- #62534 Add built-in namespace guidance and budget tool description prefixes @tz-openai
+- #62537 Respect app-server turn admission for agent mailbox wakes @jif-oai
+- #62540 Borrow user input in extension turn contexts @jif-oai
+- #62547 Prevent remote app-server shutdown from hanging on a full queue @jif-oai
+- #62550 Render multiline Mermaid flowchart edge labels @etraut-openai
+- #62552 Enable MCP connection sharing by default @charliemarsh-oai
+- #62554 Render `\widetilde` in terminal Markdown math @etraut-openai
+- #62557 Preserve process state across concurrent unified exec updates @jif-oai
+- #62558 Stage ICU data for mksnapshot in rusty_v8 builds @charliemarsh-oai
+- #62559 Reject overflowing rollout budget charges before posting @tz-openai
+- #62560 Document how to render TUI shortcut labels @fcoury-oai
+- #62564 Fix timing races in core integration tests @dylan-hurd-oai
+- #62566 Remove the real-time wait from the OTLP headers helper timeout test @dylan-hurd-oai
+- #62567 Add OpenTelemetry for subagent lifecycles @bryanashley
+- #62568 Box the managed credential loading future @charliemarsh-oai
+- #62569 Add justification to custom statusline rows @joesavona
+- #62571 Keep async Guardian scoring active for serving probes @jif-oai
+- #62573 Use the cloud emoji for cloud thread labels @bc-openai
+- #62577 Render LaTeX underbraces in TUI display math @etraut-openai
+- #62582 Allow macOS installer cleanup despite unrelated mount warnings @etraut-openai
+- #62583 Refresh open sidebar file previews when files change @fcoury-oai
+- #62585 Enforce refreshed Guardian policy on running threads @ioanbudea-OAI
+- #62587 Centralize schema selection for config diagnostics @charliemarsh-oai
+- #62588 Support a host-selected inference provider for Guardian @XMLIU-oai
+- #62589 Remove cumulative MCP attribution from requests and rollouts @owenlin0
+- #62593 Explain Windows sandbox logon policy failures @zm-oai
+- #62599 Stream app-server `fs/readFile` responses over stdio @charliemarsh-oai
+- #62601 Retry transient exec-server connection failures @richardopenai
+- #62602 Apply additional context when turn input is delivered @dylan-hurd-oai
+- #62604 Expose current turn admission state on `CodexThread` @keitht-openai
+- #62607 Enable Guardian V2 scoring with an explicit Guardian provider @XMLIU-oai
+- #62609 Apply backpressure to app-server request replay on thread resume @ztanner-oai
+- #62610 Refresh plugin recommendations after installed state changes @zamoshchin-openai
+- #62614 Refresh Guardian policy on config reload and account changes @rreichel3-oai
+- #62615 Split in-memory execution policy rules into a separate crate @charliemarsh-oai
+- #62621 Handle rollout budget decisions in each accounting path @tz-openai
+- #62624 Share slash command argument range mapping in the TUI @imac-oai
+- #62627 Retry Guardian model discovery in the background @XMLIU-oai
+- #62633 Centralize thread context ID allocation @euroelessar
+- #62635 Centralize request and prefix ID handling in `ThreadContextIds` @euroelessar
+- #62636 Reduce rollout scanning overhead when listing threads @dkovalenko-oai
+- #62637 Add center and end alignment to status line rows @joesavona
+- #62639 Defer queue-only mail after a retained final answer @pash-openai
+- #62640 Reuse executor Discovery V2 inventories across turns @TAFOYA-OAI
+- #62641 Release persisted MCP tool results from active-turn memory @btraut-openai
+- #62642 Hide the warning navigation hint for a single warning @imac-oai
+- #62643 Shrink npm release tarballs with libdeflate @imac-oai
+- #62644 Pass inherited history visibility to the thread store @owenlin0
+- #62648 Fix standalone release pruning on macOS with GNU coreutils @fcoury-oai
+- #62653 Return file sizes from `fs/getMetadata` @fcoury-oai
+- #62654 Add thread and child retention policies for injected items @vivi
+- #62674 Prewarm executor capability discovery during remote startup @TAFOYA-OAI
+- #62675 Force executor capability rescans after V2 cache invalidation @TAFOYA-OAI
+- #62677 Keep explicitly pinned history outside the carryover token budget @vivi
+- #62679 Retry executor discovery V2 failures with backoff @TAFOYA-OAI
+- #62684 Allow hosts to route selected analytics events @ding-oai
+- #62687 Copy pasted image files into temporary TUI attachments @etraut-openai
+- #62690 Let administrators disable Codex daemon updates @etraut-openai
+- #62691 Match TUI task mentions by displayed title @etraut-openai
+- #62709 Link agent tool calls to delivered messages in rollout traces @cassirer-openai
+- #62742 Flush idle Responses WebSocket pongs under backpressure @charliemarsh-oai
+- #62749 Recover server replies after Responses WebSocket write failures @charliemarsh-oai
+- #62771 Read Responses WebSocket messages during blocked uploads @charliemarsh-oai
+- #62807 Reset TUI thread-switch state on reconnect @fcoury-oai
+- #62808 Remove model-selected Search MCP routing @yitaoh-oai
+- #62810 Include native USD in ChatGPT turn cost telemetry @jfoo-oai
+- #62820 Upgrade Bazel to 9.3.3 @ioanbudea-OAI
+- #62824 Enable OAuth discovery by default for config servers @vishnu-oai
+- #62827 Persist Guardian retention limits in thread settings @ioanbudea-OAI
+- #62828 Honor Guardian retention settings for assistant messages @ioanbudea-OAI
+- #62829 Apply elastic Guardian budgets to retained user and sender evidence @ioanbudea-OAI
+- #62831 Let required hooks block continuation on failure @rtaylor-oai
+- #62833 Record MCP tool call outcomes in traces @tigrantsat-openai
+- #62837 Load managed cloud config for plugin add and list @mpc-oai
+- #62840 Reuse one syntax highlighter when building TUI Markdown styles @charliemarsh-oai
+- #62842 Tag all multi-agent role instructions consistently @rhan-oai
+- #62846 Return an assessment for explicit Guardian reviews @swastik-oai
+- #62849 Reduce allocations when preparing tool schemas and catalogs @dkovalenko-oai
+- #62852 Limit guardian response resampling to one retry @charliemarsh-oai
+- #62854 Specialize OpenTelemetry providers for HTTP traces and metrics @charliemarsh-oai
+- #62857 Defer built-in Default mode instructions until after Plan mode @dylan-hurd-oai
+- #62858 Keep Cloud threads current in the Agents overview @bc-openai
+- #62859 Define the startup OAuth protocol for config servers @arnavpatidar-OAI
 
 
